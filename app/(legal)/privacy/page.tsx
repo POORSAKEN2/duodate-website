@@ -64,6 +64,10 @@ export default function PrivacyPage() {
           <strong>Reports:</strong> the reason and details you send if you
           report someone.
         </li>
+        <li>
+          <strong>Blocks:</strong> when you block someone, we record your
+          account ID, their account ID and the time of the block.
+        </li>
       </ul>
       <p>
         DuoDate does not ask for sensitive information such as health details.
@@ -175,8 +179,9 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>When a couple ends:</strong> both partners lose access to
-          shared data right away. We keep the shared data for 30 days so that
-          you can both choose to reconnect. After 30 days, or as soon as either
+          shared data right away. We keep the shared data for 30 days. During
+          that time, you can reconnect only if you both agree and neither of you
+          has blocked the other. After 30 days, or as soon as either
           person pairs with someone new, a daily clean-up permanently deletes
           the shared dates, fits, goals, achievements and photo files. Each
           person&apos;s profile photo, mood and preferences stay with their own
@@ -196,6 +201,10 @@ export default function PrivacyPage() {
           <strong>Reports:</strong> we keep reports to handle safety concerns.
           If an account is deleted, the report stays without a link to that
           account.
+        </li>
+        <li>
+          <strong>Blocks:</strong> we keep a block until either account is
+          deleted. This prevents the two accounts from pairing again.
         </li>
         <li>
           <strong>Backups and logs:</strong> copies in routine backups and
@@ -226,6 +235,7 @@ export default function PrivacyPage() {
           settings.
         </li>
         <li>End your couple from the Us screen.</li>
+        <li>Block a partner from their profile or after your couple ends.</li>
         <li>
           <Link href="/delete-account">Delete your account</Link>.
         </li>

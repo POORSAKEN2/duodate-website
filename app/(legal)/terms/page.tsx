@@ -62,7 +62,8 @@ export default function TermsPage() {
         <li>
           When a couple ends, both people lose access to shared content right
           away. Shared content is kept for 30 days. It comes back only if both
-          people choose to reconnect. After 30 days, or as soon as either
+          people choose to reconnect and neither has blocked the other.
+          After 30 days, or as soon as either
           person pairs with someone new, it is permanently deleted.
         </li>
       </ul>
@@ -123,7 +124,7 @@ export default function TermsPage() {
         data with automated tools.
       </p>
 
-      <h2>Reporting a problem</h2>
+      <h2>Reporting and blocking a partner</h2>
       <p>
         To report your partner, tap Report on their profile, or on the screen
         you see after a couple ends. You can also email{" "}
@@ -131,9 +132,9 @@ export default function TermsPage() {
         We review reports and act on them.
       </p>
       <p>
-        To stop a partner from seeing your content, end your couple from the Us
-        screen. They lose access right away and cannot link with you again
-        unless you both agree.
+        To block a partner, tap Block on their profile or on the screen you see
+        after your couple ends. You both lose access to shared content
+        immediately. The two accounts cannot reconnect or pair again.
       </p>
       <p>
         DuoDate cannot respond to emergencies. If you are in danger, contact
