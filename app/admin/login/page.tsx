@@ -69,7 +69,7 @@ export default async function AdminLoginPage() {
             href="/"
             className="text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
           >
-            &larr; Back to duodate.app
+            &larr; Back to duodate.live
           </Link>
         </div>
       </div>

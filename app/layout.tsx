@@ -21,7 +21,7 @@ const barlowSemiCondensed = Barlow_Semi_Condensed({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://duodate.app"),
+  metadataBase: new URL("https://duodate.live"),
   title: "DuoDate • Built Exclusively for Two",
   description:
     "No more hoodie-vs-gown disasters. DuoDate gives you and your partner a private space to plan dates, check outfit harmony, and capture memories.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "DuoDate — No more hoodie-vs-gown disasters.",
     description:
       "A private app for couples to plan dates, coordinate outfits, and celebrate their favorite nights together.",
-    url: "https://duodate.app",
+    url: "https://duodate.live",
     siteName: "DuoDate",
     type: "website",
     images: [
