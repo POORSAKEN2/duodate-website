@@ -1,17 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import WaitlistModal from "./WaitlistModal";
-
-// shortcut: placeholder store URLs, replace with real listing URLs at launch
-const APP_STORE_URL = "https://apps.apple.com/app/duodate";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.duodate.app";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=website.duodate.app";
 
 type Variant = "hero" | "cta";
 
-const badgeClass: Record<Variant, string> = {
-  hero: "group inline-flex items-center gap-3 rounded-2xl border border-neutral-800 bg-[#111827] px-5 py-2.5 text-white shadow-sm transition-all hover:bg-black hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#E05A6D] focus:ring-offset-2",
-  cta: "group inline-flex items-center gap-3 rounded-2xl bg-[#111827] px-5 py-3 text-white transition-all hover:bg-black hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#E05A6D] focus:ring-offset-2",
+const badgeClass = "inline-flex items-center gap-3 rounded-2xl px-5 text-white";
+const variantClass: Record<Variant, string> = {
+  hero: "border border-neutral-800 py-2.5 shadow-sm",
+  cta: "py-3",
 };
 
 function AppStoreBadgeContent() {
@@ -22,7 +18,7 @@ function AppStoreBadgeContent() {
       </svg>
       <div className="text-left">
         <div className="text-[11px] font-medium leading-tight text-neutral-300">
-          Download on the
+          Coming soon on the
         </div>
         <div className="font-heading text-base font-bold leading-tight text-white">
           App Store
@@ -55,50 +51,23 @@ function GooglePlayBadgeContent() {
       </svg>
       <div className="text-left">
         <div className="text-[11px] font-medium leading-tight text-neutral-300">
-          Get it on
+          Download on
         </div>
         <div className="font-heading text-base font-bold leading-tight text-white">
-          Google Play
+          Play Store
         </div>
       </div>
     </>
   );
 }
 
-export default function StoreBadges({
-  publicRelease,
-  variant = "hero",
-}: {
-  publicRelease: boolean;
-  variant?: Variant;
-}) {
-  const [modalOpen, setModalOpen] = useState(false);
-  const className = badgeClass[variant];
+export default function StoreBadges({ variant = "hero" }: { variant?: Variant }) {
+  const className = `${badgeClass} ${variantClass[variant]}`;
 
-  const badges: Array<{
-    platform: "ios" | "android";
-    label: string;
-    href: string;
-    content: React.ReactNode;
-  }> = [
-    {
-      platform: "ios",
-      label: "Download on the App Store",
-      href: APP_STORE_URL,
-      content: <AppStoreBadgeContent />,
-    },
-    {
-      platform: "android",
-      label: "Get it on Google Play",
-      href: PLAY_STORE_URL,
-      content: <GooglePlayBadgeContent />,
-    },
-  ];
-
-  function trackStoreClick(platform: "ios" | "android") {
+  function trackPlayStoreClick() {
     try {
       const payload = JSON.stringify({
-        platform,
+        platform: "android",
         source: "website_store_click",
       });
       if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
@@ -119,34 +88,22 @@ export default function StoreBadges({
     }
   }
 
-  if (!publicRelease) {
-    return (
-      <>
-        <button
-          type="button"
-          className={`${className} font-heading text-base font-bold`}
-          onClick={() => setModalOpen(true)}
-        >
-          Join waitlist
-        </button>
-        {modalOpen && <WaitlistModal onClose={() => setModalOpen(false)} />}
-      </>
-    );
-  }
-
   return (
     <>
-      {badges.map((badge) => (
-        <a
-          key={badge.label}
-          href={badge.href}
-          onClick={() => trackStoreClick(badge.platform)}
-          className={className}
-          aria-label={badge.label}
-        >
-          {badge.content}
-        </a>
-      ))}
+      <a
+        href={PLAY_STORE_URL}
+        onClick={trackPlayStoreClick}
+        className={`${className} bg-[#111827] transition-all hover:bg-black hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#E05A6D] focus:ring-offset-2`}
+      >
+        <GooglePlayBadgeContent />
+      </a>
+      <button
+        type="button"
+        disabled
+        className={`${className} cursor-not-allowed bg-neutral-600`}
+      >
+        <AppStoreBadgeContent />
+      </button>
     </>
   );
 }

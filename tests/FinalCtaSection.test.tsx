@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 describe("FinalCtaSection Component", () => {
   it("renders section with scroll-mt-20 anchor offset, H2 headline, and subhead", () => {
-    const { container } = render(<FinalCtaSection publicRelease={false} />);
+    const { container } = render(<FinalCtaSection />);
 
     const section = container.querySelector("#download");
     expect(section).toBeInTheDocument();
@@ -26,7 +26,7 @@ describe("FinalCtaSection Component", () => {
   });
 
   it("renders perched mascot illustration with valid attributes", () => {
-    render(<FinalCtaSection publicRelease={false} />);
+    render(<FinalCtaSection />);
 
     const mascotImg = screen.getByAltText(/Huff and Chihi perched together/i);
     expect(mascotImg).toBeInTheDocument();
@@ -34,23 +34,18 @@ describe("FinalCtaSection Component", () => {
   });
 
   it("renders the quiet steps line", () => {
-    render(<FinalCtaSection publicRelease={false} />);
+    render(<FinalCtaSection />);
 
     expect(screen.getByText(/Download for two/)).toBeInTheDocument();
     expect(screen.getByText(/Pick your vibe/)).toBeInTheDocument();
     expect(screen.getByText(/Step out in/)).toBeInTheDocument();
   });
 
-  it("renders App Store and Google Play store links when publicRelease is true", () => {
-    render(<FinalCtaSection publicRelease={true} />);
+  it("offers Android downloads and shows iOS as coming soon", () => {
+    render(<FinalCtaSection />);
 
-    const appStoreLink = screen.getByRole("link", { name: "Download on the App Store" });
-    expect(appStoreLink).toBeInTheDocument();
-    expect(appStoreLink).toHaveAttribute("href", expect.stringContaining("apps.apple.com"));
-
-    const googlePlayLink = screen.getByRole("link", { name: "Get it on Google Play" });
-    expect(googlePlayLink).toBeInTheDocument();
-    expect(googlePlayLink).toHaveAttribute("href", expect.stringContaining("play.google.com"));
+    expect(screen.getByRole("link", { name: "Download on Play Store" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /App Store/i })).toBeDisabled();
 
     expect(screen.getByText(/100% Private/)).toBeInTheDocument();
   });

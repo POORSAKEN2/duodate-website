@@ -1,40 +1,29 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import StoreBadges from "@/components/StoreBadges";
+import WaitlistModal from "@/components/WaitlistModal";
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
-describe("StoreBadges — public release", () => {
-  it("renders store links when publicRelease is true", () => {
-    render(<StoreBadges publicRelease={true} />);
+describe("StoreBadges", () => {
+  it("links only to DuoDate's Google Play listing", () => {
+    render(<StoreBadges />);
 
-    const appStore = screen.getByRole("link", { name: /Download on the App Store/i });
-    const googlePlay = screen.getByRole("link", { name: /Get it on Google Play/i });
-    expect(appStore).toHaveAttribute("href", expect.stringContaining("apps.apple.com"));
-    expect(googlePlay).toHaveAttribute("href", expect.stringContaining("play.google.com"));
-  });
-
-  it("renders no dialog when publicRelease is true", () => {
-    render(<StoreBadges publicRelease={true} />);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("link")).toHaveAttribute(
+      "href",
+      "https://play.google.com/store/apps/details?id=website.duodate.app"
+    );
+    expect(screen.getByRole("button", { name: /Coming soon on the App Store/i })).toBeDisabled();
+    expect(screen.queryByText(/Join waitlist/i)).not.toBeInTheDocument();
   });
 });
 
-describe("StoreBadges — waitlist mode", () => {
-  it("renders a single Join waitlist button instead of store badges", () => {
-    render(<StoreBadges publicRelease={false} />);
-
-    expect(screen.getByRole("button", { name: /Join waitlist/i })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /App Store|Google Play/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
-  });
-
-  it("opens waitlist modal with email field and Android-first note on badge click", () => {
-    render(<StoreBadges publicRelease={false} />);
-
-    fireEvent.click(screen.getByRole("button", { name: /Join waitlist/i }));
+describe("WaitlistModal", () => {
+  it("shows an email field and Android-first note", () => {
+    render(<WaitlistModal onClose={vi.fn()} />);
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
@@ -50,8 +39,7 @@ describe("StoreBadges — waitlist mode", () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<StoreBadges publicRelease={false} />);
-    fireEvent.click(screen.getByRole("button", { name: /Join waitlist/i }));
+    render(<WaitlistModal onClose={vi.fn()} />);
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "fan@example.com" },
     });
@@ -77,8 +65,7 @@ describe("StoreBadges — waitlist mode", () => {
   it("shows an error message when the request fails", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")));
 
-    render(<StoreBadges publicRelease={false} />);
-    fireEvent.click(screen.getByRole("button", { name: /Join waitlist/i }));
+    render(<WaitlistModal onClose={vi.fn()} />);
     fireEvent.change(screen.getByLabelText(/email/i), {
       target: { value: "fan@example.com" },
     });
@@ -89,12 +76,11 @@ describe("StoreBadges — waitlist mode", () => {
     });
   });
 
-  it("closes the modal with the close button", () => {
-    render(<StoreBadges publicRelease={false} />);
-    fireEvent.click(screen.getByRole("button", { name: /Join waitlist/i }));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  it("calls onClose with the close button", () => {
+    const onClose = vi.fn();
+    render(<WaitlistModal onClose={onClose} />);
 
     fireEvent.click(screen.getByRole("button", { name: /close/i }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });

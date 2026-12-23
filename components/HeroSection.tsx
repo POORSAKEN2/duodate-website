@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import StoreBadges from "./StoreBadges";
 
-export default function HeroSection({ publicRelease }: { publicRelease: boolean }) {
+export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-white px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24">
       <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
@@ -18,7 +18,7 @@ export default function HeroSection({ publicRelease }: { publicRelease: boolean 
 
         {/* Centered App Store & Google Play Badges */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-          <StoreBadges publicRelease={publicRelease} variant="hero" />
+          <StoreBadges variant="hero" />
         </div>
 
         {/* Wingbirds Mascot Illustration */}

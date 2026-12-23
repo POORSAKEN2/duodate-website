@@ -3,7 +3,7 @@ import Image from "next/image";
 import Reveal from "./Reveal";
 import StoreBadges from "./StoreBadges";
 
-export default function FinalCtaSection({ publicRelease }: { publicRelease: boolean }) {
+export default function FinalCtaSection() {
   return (
     <section id="download" className="scroll-mt-20 bg-[#F5F5F7] px-4 py-24 sm:px-6 sm:py-32">
       <Reveal className="mx-auto max-w-3xl text-center">
@@ -33,7 +33,7 @@ export default function FinalCtaSection({ publicRelease }: { publicRelease: bool
 
         {/* Store Download Badges */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <StoreBadges publicRelease={publicRelease} variant="cta" />
+          <StoreBadges variant="cta" />
         </div>
 
         {/* Trust Tag */}

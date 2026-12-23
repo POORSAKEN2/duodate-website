@@ -4,7 +4,7 @@ import HeroSection from "@/components/HeroSection";
 
 describe("HeroSection Component", () => {
   it("renders big DuoDate heading and subhead", () => {
-    render(<HeroSection publicRelease={false} />);
+    render(<HeroSection />);
 
     expect(
       screen.getByRole("heading", {
@@ -19,22 +19,15 @@ describe("HeroSection Component", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders store links when publicRelease is true", () => {
-    render(<HeroSection publicRelease={true} />);
+  it("offers Android downloads and shows iOS as coming soon", () => {
+    render(<HeroSection />);
 
-    expect(screen.getByRole("link", { name: /Download on the App Store/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Get it on Google Play/i })).toBeInTheDocument();
-  });
-
-  it("renders a Join waitlist button when publicRelease is false", () => {
-    render(<HeroSection publicRelease={false} />);
-
-    expect(screen.getByRole("button", { name: /Join waitlist/i })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Google Play/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Download on Play Store" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /App Store/i })).toBeDisabled();
   });
 
   it("renders the wingbirds mascot illustration", () => {
-    render(<HeroSection publicRelease={false} />);
+    render(<HeroSection />);
 
     const mascotImg = screen.getByAltText(/DuoDate Wingbirds Huff and Chihi waving hello/i);
     expect(mascotImg).toBeInTheDocument();
