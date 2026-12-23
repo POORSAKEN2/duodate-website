@@ -4,11 +4,7 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=website.du
 
 type Variant = "hero" | "cta";
 
-const badgeClass = "inline-flex items-center gap-3 rounded-2xl px-5 text-white";
-const variantClass: Record<Variant, string> = {
-  hero: "border border-neutral-800 py-2.5 shadow-sm",
-  cta: "py-3",
-};
+const badgeClass = "inline-flex h-14 w-39 items-center justify-center gap-2 rounded-2xl px-2 whitespace-nowrap text-white sm:w-45 sm:gap-3 sm:px-4";
 
 function AppStoreBadgeContent() {
   return (
@@ -62,7 +58,7 @@ function GooglePlayBadgeContent() {
 }
 
 export default function StoreBadges({ variant = "hero" }: { variant?: Variant }) {
-  const className = `${badgeClass} ${variantClass[variant]}`;
+  const className = variant === "hero" ? `${badgeClass} border border-neutral-800 shadow-sm` : badgeClass;
 
   function trackPlayStoreClick() {
     try {
@@ -93,7 +89,7 @@ export default function StoreBadges({ variant = "hero" }: { variant?: Variant })
       <a
         href={PLAY_STORE_URL}
         onClick={trackPlayStoreClick}
-        className={`${className} bg-[#111827] transition-all hover:bg-black hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#E05A6D] focus:ring-offset-2`}
+        className={`${className} bg-[#111827] transition-colors hover:bg-black focus:outline-none focus:ring-2 focus:ring-[#E05A6D] focus:ring-offset-2`}
       >
         <GooglePlayBadgeContent />
       </a>
